@@ -22,7 +22,6 @@ class MyApp extends StatelessWidget {
   }
 }
 
-// MAIN SCREEN WITH BOTTOM NAVIGATION
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
 
@@ -66,7 +65,6 @@ class _MainScreenState extends State<MainScreen> {
   }
 }
 
-// ---------------------- HOME PAGE ----------------------
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
@@ -115,7 +113,6 @@ class HomePage extends StatelessWidget {
   }
 }
 
-// ---------------------- ABOUT PAGE ----------------------
 class AboutPage extends StatelessWidget {
   const AboutPage({super.key});
 
@@ -156,7 +153,6 @@ class AboutPage extends StatelessWidget {
   }
 }
 
-// ---------------------- CONTACT PAGE ----------------------
 class ContactPage extends StatelessWidget {
   const ContactPage({super.key});
 
@@ -202,8 +198,7 @@ class ContactPage extends StatelessWidget {
     );
   }
 }
-
-// ---------------------- CUSTOM BOTTOM NAV BAR ----------------------
+-
 class CustomBottomNavBar extends StatelessWidget {
   final int currentIndex;
 
