@@ -4,7 +4,6 @@ void main() {
   runApp(const MyApp());
 }
 
-// MAIN APP
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -17,50 +16,7 @@ class MyApp extends StatelessWidget {
         primarySwatch: Colors.red,
         scaffoldBackgroundColor: Colors.white,
       ),
-      home: const MainScreen(),
-    );
-  }
-}
-
-class MainScreen extends StatefulWidget {
-  const MainScreen({super.key});
-
-  @override
-  State<MainScreen> createState() => _MainScreenState();
-}
-
-class _MainScreenState extends State<MainScreen> {
-  int _currentIndex = 0;
-
-  final List<Widget> _pages = const [HomePage(), AboutPage(), ContactPage()];
-
-  void _onItemTapped(int index) {
-    setState(() {
-      _currentIndex = index;
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: _pages[_currentIndex],
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _currentIndex,
-        selectedItemColor: Colors.red,
-        unselectedItemColor: Colors.grey,
-        onTap: _onItemTapped,
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.info_outline),
-            label: 'About',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.contact_mail),
-            label: 'Contact',
-          ),
-        ],
-      ),
+      home: const HomePage(),
     );
   }
 }
@@ -144,6 +100,7 @@ class AboutPage extends StatelessWidget {
                 },
                 child: const Text('Go to Contact Page'),
               ),
+              const SizedBox(height: 10),
             ],
           ),
         ),
@@ -198,7 +155,7 @@ class ContactPage extends StatelessWidget {
     );
   }
 }
--
+
 class CustomBottomNavBar extends StatelessWidget {
   final int currentIndex;
 
@@ -211,7 +168,8 @@ class CustomBottomNavBar extends StatelessWidget {
       selectedItemColor: Colors.red,
       unselectedItemColor: Colors.grey,
       onTap: (index) {
-        // Navigate without rebuilding the stack
+        if (index == currentIndex) return;
+
         Widget destination;
         switch (index) {
           case 0:
